@@ -29,6 +29,13 @@ Used to adjust a running performance to having occurred at  particular temperatu
 - 95
 - 100
 
+#### pace
+
+##### hrSpeed(percentHR, vO2Max)
+Calculates velocity (kilometers/hour) at a given heart rate percentage (in decimal form) at a given VO2Max (in mL/(kg•min)
+
+##### hrPace(percentHR, vO2Max)
+Calculates the pace (min/km) at given heart rate percentage (in decimal form) at a given VO2Max(in mL/(kg•min))
 
 #### jackDaniels
 
@@ -67,33 +74,22 @@ returns VO2 percentage in decimal form
 Daniels, Jack, and Jimmy Gilbert. Oxygen Power: Performance Tables for Distance Runners. Tempe, AZ: J. Daniels, J. Gilbert, 1979. Print.
 J., Daniels, and J. Daniels. Conditioning for Distance Running: The Scientific Aspects. New York: John Wiley and Sons., n.d. Print.
 
-##### hrSpeed(percentHR, vO2Max)
-Calculates velocity (kilometers/hour) at a given heart rate percentage (in decimal form) at a given VO2Max (in mL/(kg•min)
-
-##### hrPace(percentHR, vO2Max)
-Calculates the pace (min/km) at given heart rate percentage (in decimal form) at a given VO2Max(in mL/(kg•min))
-
-##### Pace(vO2Max)
-
-###### percent(percentage)
-Calculates the pace (min/km) for a given percentage based on VO2Max.
-
-###### easy()
+##### easy(vO2Max)
 Calculates the **Easy / Long (E/L) pace**(min/km) range for a given VO2Max(in mL/(kg•min).  60-79% of HRmax,used for recovery runs, warm-up, cool-down and long runs.
 
 Jack Daniels. "Determining your current level of fitness". Retrieved 29 December 2008.
 
-###### marathon()
+##### marathon(vO2Max)
 Calculates the **Marathon (M) pace**(min/km) range for a given VO2Max(in mL/(kg•min).  80-85% of HRmax, primarily aimed towards runners training for the marathon.
 
 Jack Daniels. "Determining your current level of fitness". Retrieved 29 December 2008.
 
-###### threshold()
+##### threshold(vO2Max)
 Calculates the **Threshold (T) pace**(min/km) range for a given VO2Max(in mL/(kg•min).  82-88% of HRmax, this intensity is aimed to raise the lactate threshold.
 
 Jack Daniels. "Determining your current level of fitness". Retrieved 1 December 2015.
 
-###### interval()
+##### interval(vO2Max)
 Calculates the **Interval (I) pace**(min/km) range for a given VO2Max( mL/(kg•min).  97-100% of HRmax, this intensity stresses the VO2max to raise the maximum oxygen uptake capacity
 
 Jack Daniels. "Determining your current level of fitness". Retrieved 1 December 2015.
