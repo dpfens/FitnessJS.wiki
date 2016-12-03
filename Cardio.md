@@ -80,7 +80,7 @@ The **Karvonen Method** for target heart rate (THR) - using a range of 50% to 85
 
 ### cardio.energy
 
-#### class BMR(int gender, dob, weight, height)
+#### class BMR(gender, dob, weight, height)
 A class for estimating the [basal metabolic rate](https://en.wikipedia.org/wiki/Basal_metabolic_rate) of children, adults, and older adults over a given time period
 
 ##### HB()
@@ -136,10 +136,10 @@ Returns kcal/min based on the MET value of the activity performed.
 
 Humphrey R, The Exercise Caloric Challenge, Clinical Applications, ACSM’s Health & Fitness Journal, March/April 2006, Vol. 10, No. 2 pp.40-41
 
-#### class Terrain(double weight, double speed, double load)
+#### class Terrain(weight, speed, load)
 The **Pandolf, Givoni, and Goldman formula** for calculating energy expenditure based on weight of travelers (in kg), extra weight being carried (in kg), speed of walking (meters/second), type of terrain, and the steepness of the terrain (in percent).
 
-##### pandolf(double terrain, double slope)
+##### pandolf(terrain, slope)
 The **Pandolf, Givoni, and Goldman formula** for calculating energy expenditure.  Funded by the United States Army Research Institute of Environmental Medicine.
 Returns metabolic rate in watts.
 
@@ -147,7 +147,7 @@ Pandolf K.B., Givoni B., Goldman R.F. Predicting energy expenditure with
 loads while standing or walking very slowly. J Appl Physiol 43: 577–581,
 1977
 
-##### santee(double terrain, double slope)
+##### santee(terrain, slope)
 The **Santee formula** for calculating energy expenditure.  The formula is an updated version of the **Pandolf formula** that more accurately takes into account downhill travel.  The formula is for use with negative (downhill) slopes.
 Returns metabolic rate in watts.
 
