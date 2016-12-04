@@ -30,3 +30,26 @@ Predict the time to travel a given distance (d2) based on the time (t1) and dist
 
 As in the constructor, distance (d2) must be specified in miles
 Returns time (t2) in seconds
+
+#### VV(double d1, double t1)
+A class for making predictions using the **Vickers & Vertosick model** for predicting endurance performances at the marathon distance in recreational runners.  The Vickers & Vertosick model uses average weekly training mileage and previous race times to calculate a predicted time.
+
+distance (d1) in meters
+time (t1) in seconds
+
+##### time(double mileage, double d2=42195.0)
+The single-race model for calculating a predicted time for a given distance.  Defaults to the marathon if a distance is not provided.
+Returns time in seconds
+
+Average weekly mileage in miles
+As in the constructor, distance (d2) must be specified in meters
+
+##### time2(double mileage, double d2, double t2, double distance=42195.0)
+The two-race model for calculating a predicted time for a given distance.   Defaults to the marathon if a distance is not provided.
+Returns time in seconds
+
+Average weekly mileage in miles
+As in the constructor, distance (d2, distance) must be specified in meters
+As in the constructor, time (t2) must be specified in seconds
+
+Vickers, Andrew J., and Emily A. Vertosick. "An Empirical Study of Race times in Recreational Endurance Runners." BMC Sports Science, Medicine and Rehabilitation 8.1 (2016): n. pag. NCBI. Web. 1 Dec. 2016. <[https://www.ncbi.nlm.nih.gov/pubmed/27570626](https://www.ncbi.nlm.nih.gov/pubmed/27570626)>.
