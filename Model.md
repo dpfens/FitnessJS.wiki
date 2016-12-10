@@ -3,7 +3,7 @@
 ##Submodules
 ### Aerobic
 
-#### Riegel(t1, d1)
+#### Riegel(d1, t1)
 A class for making predictions based on the **Riegel model** for predicting endurance performances between 3.5 minutes and 230 minutes. Riegel's analysis involved walking, running, and swimming.
 
 The model can accept any unit for time (t1 & t2) and distance (d1 and d2), so long as the units are consistently used.  For example, if `t1` is specified in minutes, `d2` is specified in `km`, and `predictTime` is called with `d2` specified in `km`, then the return value will be in minutes because that is what was specified in `t1`.
@@ -17,7 +17,7 @@ Predict the distance traversed in a given period of time (t2) based on the time 
 ##### time(d2)
 Predict the time to travel a given distance (d2) based on the time (t1) and distance (d2) used in the class constructor
 
-#### Cameron(t1, d1)
+#### Cameron(d1, t1)
 A class for making predictions based on the **Cameron model** for predicting endurance performances between 400m and 50 miles.  The model is based on non-linear regression model from top times in the U.S. and in the world in 1998.
 
 Time (t1) should be specified in seconds
@@ -31,20 +31,20 @@ Predict the time to travel a given distance (d2) based on the time (t1) and dist
 As in the constructor, distance (d2) must be specified in miles
 Returns time (t2) in seconds
 
-#### VV(double d1, double t1)
+#### VV(d1, t1)
 A class for making predictions using the **Vickers & Vertosick model** for predicting endurance performances at the marathon distance in recreational runners.  The Vickers & Vertosick model uses average weekly training mileage and previous race times to calculate a predicted time.
 
 distance (d1) in meters
 time (t1) in seconds
 
-##### time(double mileage, double d2=42195.0)
+##### time(mileage, d2=42195.0)
 The single-race model for calculating a predicted time for a given distance.  Defaults to the marathon if a distance is not provided.
 Returns time in seconds
 
 Average weekly mileage in miles
 As in the constructor, distance (d2) must be specified in meters
 
-##### time2(double mileage, double d2, double t2, double distance=42195.0)
+##### time2(mileage, d2, t2, distance=42195.0)
 The two-race model for calculating a predicted time for a given distance.   Defaults to the marathon if a distance is not provided.
 Returns time in seconds
 
