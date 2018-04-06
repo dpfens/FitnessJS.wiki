@@ -54,21 +54,23 @@ Calculates velocity (kilometers/hour) at a specified VO2Max (mL/(kg•min))
 
 ##### velocity(vO2)
 A regression equation relating VO2 with running velocity. Used in conjuction with the "vO2" equation to create the Jack Daniel's VDOT tables.  Initially retrieved from "Oxygen Power: Performance Tables for Distance Runners" by Jack Daniels.
-VO2 specified in mL/kg/minute
+
+VO2 given in mL/kg/minute
 returns velocity in meters/minute
 
 J., Daniels, and J. Daniels. Conditioning for Distance Running: The Scientific Aspects. New York: John Wiley and Sons., n.d. Print.
 
 ##### vO2(velocity)
 a regression equation relating VO2 with running velocity. Used in conjuction with the "velocity" equation to create the Jack Daniel's VDOT tables.  Initially retrieved from "Oxygen Power: Performance Tables for Distance Runners" by Jack Daniels.
-velocity specified in meters/minute
+
+velocity given in meters/minute
 returns VO2 in mL/kg/minute
 
 Conditioning for Distance Running - the Scientific Aspects, 1978
 
 ##### vO2Percentage(time)
 describes the percent of an individual's aerobic capacity the individual is capable of working at for a given duration.  
-time specified in minutes (spent running)
+time given in minutes (spent running)
 returns VO2 percentage in decimal form
 
 Daniels, Jack, and Jimmy Gilbert. Oxygen Power: Performance Tables for Distance Runners. Tempe, AZ: J. Daniels, J. Gilbert, 1979. Print.

@@ -12,12 +12,12 @@
 - [Model](https://github.com/dpfens/FitnessJS/wiki/Model)
 - [Sport](https://github.com/dpfens/FitnessJS/wiki/Sport)
 - [Strength](https://github.com/dpfens/FitnessJS/wiki/Strength)
-- [Test Protocols](https://github.com/dpfens/FitnessJS/wiki/Test Protocols)
+- [Test Protocols](https://github.com/dpfens/FitnessJS/wiki/Test_Protocols)
 - [API Reference](https://github.com/dpfens/FitnessJS/wiki/API)
 - [Equations](https://github.com/dpfens/FitnessJS/wiki/Equations)
 
 ## Installing
-FitnessJS is written using [Typescript](https://www.typescriptlang.org/). To install, download the [latest release](https://github.com/dpfens/FitnessJS/archive/v2.0.zip) and include it in your markup:
+FitnessJS is written using [Typescript](https://www.typescriptlang.org/). To install, download the [latest release](https://github.com/dpfens/FitnessJS/archive/master.zip) and include it in your markup:
 ```
 <script type="text/javascript" src="fitness.js"></script>
 ```
@@ -27,7 +27,12 @@ Or for the minified version:
 ```
 
 ## Browser Support
-FitnessJS is written in TypescriptTypescript, so developers can recompile the library to target specific versions of ECMAScript, module loaders and more. Typescript includes a full list of compiler options on the [compiler options](https://www.typescriptlang.org/docs/handbook/compiler-options.html). Modifications to the Typescript compiler configuration can be made in `src/tsconfig.json`.
+FitnessJS is written in TypescriptTypescript, so developers can recompile the library to target specific versions of ECMAScript, module loaders and more. Typescript includes a full list of compiler options on the [compiler options](https://www.typescriptlang.org/docs/handbook/compiler-options.html). Modifications to the Typescript compiler configuration can be made in `src/tsconfig.json`. To recompile:
+```
+cd src
+tsc
+```
+and the compiled (but not minified) version will be built in the `dist` folder. 
 
 ## Support
 Please raise potential bugs on [Github](https://github.com/dpfens/FitnessJS/issues).

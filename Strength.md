@@ -3,10 +3,15 @@ The strength module contains equations for estimating strength in weightlifting 
 
 ## API Reference
 
-### Compare(self, gender, dob, weight)
-A class for translating weightlifting performances between weightclasses, and gender. The `Gender` enum should be used for the `gender` argument in constructor.
+### Compare(gender, dob, weight)
+A class for translating weightlifting performances between weight classes, and gender.
+
+`gender` is  either `Fit.Gender.Male` or `Fit.Gender.Female`
+`dob` is a `Date`
+`weight` is a `number` measured in `kilograms`
 
 #### oCarroll(weightLifted)
+`weightLifted` given in kilograms
 
 #### siffWeight()
 The **Siff Bodymass Adjustment formula** for normalizing weightlifting amount based on body weight
@@ -29,8 +34,6 @@ Siff, Mel C. & Verkhoshansky "Supertraining" 1998, Ch 3.3.
 #### sinclair(obtainedTotal)
 The **Sinclair Coefficients** for comparing performances across weight classes in Olympic weightlifting.  The formula can also be used to compare male and female performances.
 
-##### Validity
-
 - no bias for men's or women's benchpress and total
 - a favorable bias toward intermediate weight class lifters in the women's squat with no bias for men's squat
 - a linear unfavorable bias toward heavier men and women in the deadlift
@@ -43,6 +46,8 @@ https://en.wikipedia.org/wiki/Sinclair_Coefficients
 The **Wilks Coefficient** to measure the strength of a powerlifters while normalizing for the body mass of the lifters.  This formula is considered to be the sucessor of the O'Carroll and Schwartz formulas.  The formula was written by Robert Wilks,the CEO of Powerlifting Australia.
 
 ### Jump(weight, height)
+`weight` is a `number` measured in `kilograms`
+`height` is a number measured in `meters`
 
 #### bosco(duration, jump_count, total_flight_time)
 The **Bosco repeated vertical jump test** for average power measurement in Watts. Units are:
@@ -65,7 +70,7 @@ The **Harman formula** for peak and average power.  The original equation uses c
 
 HARMAN, E.A. et al. (1991) Estimation of Human Power Output From Vertical Jump. *Journal of Applied Sport Science Research*, 5(3), p. 116-120
 
-#### jb(self, jumpHeight, peak= False)
+#### jb(jumpHeight, peak= False)
 The **Johnson & Bahamonde test** for the calculation of peak and average power.  This equation.
 
 JOHSON, D. L. and Bahamonde, R. (1996) Power Output Estimate in University Athletes. *Journal of strength and Conditioning Research*, 10(3), p. 161-166
@@ -76,7 +81,10 @@ The **sayers formula** estimates peak power output.
 SAYERS, S. et al. (1999) Cross-validation of three jump power equations. *Med Sci Sports Exerc*, 31, p. 572
 
 #### mk(verticalHeight, time)
-The **Margaria-Kalamen power test** measures peak power in the vertical jump.  where vertical height is measures in meters (m), and time is measures in seconds (s).
+The **Margaria-Kalamen power test** measures peak power in the vertical jump.
+
+`verticalHeight` given in meters
+`time` given in seconds
 
 MARGARIA, R. et al. (1996) Measurement of muscular power (anaerobic) in man. J. Appl. Physiol, 21, p. 1662�1664
 KALAMEN, J. (1968) Measurement of maximum muscle power in man. Doctoral dissertation, Ohio State University, Columbus.
@@ -87,16 +95,23 @@ For predicting 1 repetition maximum(1-RM), a number of estimator classes are pro
 #### Abadie(reps)
 Studied population was 30 college aged females.  Performs best when `reps` range from 5-10.
 
+`reps` is the given number of repetitions in the weightlifting performance
+
 ##### predict(weight)
+`weight` is the given weight in kilograms
 
 ##### weight(rm)
 Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
 
+`rm` is the 1-RM weight in kilograms
+
 http://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf
 
 #### Baechle(reps)
+`reps` is the given number of repetitions in the weightlifting performance
 
 ##### predict(weight)
+`weight` is the given weight in kilograms
 
 ##### weight(rm)
 Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
@@ -106,7 +121,10 @@ BAECHLE, T.R. and EARLE, R.W. and WATHEN, D. (2000) Resistance training. In: BAE
 #### Brzycki(reps)
 The **Brzycki formula** for estimating a 1-Repetition Maximum (1-RM).  For repetitions less than 10, the Brzycki formula returns slightly higher estimated 1-RM than the Epley formula.  The two formulas are identical at 10 repetitions.
 
+`reps` is the given number of repetitions in the weightlifting performance
+
 ##### predict(weight)
+`weight` is the given weight in kilograms
 
 ##### weight(rm)
 Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
@@ -123,17 +141,22 @@ Brzycki, M. 2000. Assessing strength. *Fitness Management* 16(7): 34-37
 #### Epley(reps)
 The **Epley formula** for estimating a 1-Repetition Maximum (1-RM).  For repetitions less than 10, the Epley formula returns slightly lower estimated 1-RM than the Brzycki formula.  The two formulas are identical at 10 repetitions.
 
+`reps` is the given number of repetitions in the weightlifting performance
+
 EPLEY, B. (1985) Poundage Chart. Boyd Epley Workout. Lincoln, NE: Body Enterprises.
 
 
 ##### predict(weight)
+`weight` is the given weight lifted in kilograms
 
 
 #### Landers(reps, weight)
+`reps` is the given number of repetitions in the weightlifting performance
 
 LANDERS, J. (1985) Maximums Based on Reps. *National Strength and Conditioning Association Journal*. 6: 60-61.
 
 ##### predict(weight)
+`weight` is the given weight lifted in kilograms
 
 ##### weight(rm)
 Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
@@ -143,25 +166,33 @@ Returns a percentage of the 1 repetition maximum (1-RM)
 
 http://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf
 
-#### Lombardi(reps, weight)
+#### Lombardi(reps)
 For use with less than 11 repetitions
 
+`reps` is the given number of repetitions in the weightlifting performance
+
 ##### predict(weight)
+`weight` is the given weight lifted in kilograms
 
 ##### weight(rm)
 Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
 
 LeSuer, Dale A.; McCormick, James H.; Mayhew, Jerry L.; Wasserstein, Ronald L.; Arnold, Michael D. (November 1997). "The Accuracy of Prediction Equations for Estimating 1-RM Performance in the Bench Press, Squat, and Deadlift". *Journal of Strength and Conditioning Research*. 11 (4): 211–213. doi:[10.1519/00124278-199711000-00001](https://dx.doi.org/10.1519%2F00124278-199711000-00001)
 
-#### Mayhew(reps, weight)
+#### Mayhew(reps)
 For use with less than 15 repetitions. Studied population was 434 (185 college men, 251 college women)
 
+`reps` is the given number of repetitions in the weightlifting performance
+
 ##### predict(weight)
+`weight` is the given weight lifted in kilograms
 
 LeSuer, Dale A.; McCormick, James H.; Mayhew, Jerry L.; Wasserstein, Ronald L.; Arnold, Michael D. (November 1997). "The Accuracy of Prediction Equations for Estimating 1-RM Performance in the Bench Press, Squat, and Deadlift". *Journal of Strength and Conditioning Research*. 11 (4): 211–213. doi:[10.1519/00124278-199711000-00001](https://dx.doi.org/10.1519%2F00124278-199711000-00001)
 
 ##### football(reps)
 A maximal 1-RM equation for the NFL-225 Bench Press Test.
+
+`reps` is the given number of repetitions in the weightlifting performance
 
 http://digitalcommons.brockport.edu/cgi/viewcontent.cgi?article=1088&context=pes_facpub
 
@@ -177,18 +208,22 @@ Estimates the weight lifted for the number of reps based on the 1-RM argument.  
 
 http://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf
 
-##### McGlothin(reps, weight)
+##### McGlothin(reps)
+`reps` is the given number of repetitions in the weightlifting performance
 
 ##### predict(weight)
+`weight` is the given weight lifted in kilograms
 
 ##### weight(rm)
 Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
 
 LeSuer, Dale A.; McCormick, James H.; Mayhew, Jerry L.; Wasserstein, Ronald L.; Arnold, Michael D. (November 1997). "The Accuracy of Prediction Equations for Estimating 1-RM Performance in the Bench Press, Squat, and Deadlift". *Journal of Strength and Conditioning Research*. 11 (4): 211–213. doi:[10.1519/00124278-199711000-00001](https://dx.doi.org/10.1519%2F00124278-199711000-00001)
 
-#### OConnor(reps, weight)
+#### OConnor(reps)
+`reps` is the given number of repetitions in the weightlifting performance
 
 ##### predict(weight)
+`weight` is the given weight lifted in kilograms
 
 ##### percent(weight)
 Returns a percentage of the 1 repetition maximum (1-RM)
@@ -200,37 +235,52 @@ Estimates the weight lifted for the number of reps based on the 1-RM argument.  
 
 [http://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf](http://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf)
 
-#### ReynoldsCP(weight)
+#### ReynoldsCP(reps=5)
 The **Reynolds formula** for the Chest Press exercise.  Weight parameter is the 5 rep maximum (5-RM) in kg.
 
+`reps` is the given number of repetitions in the weightlifting performance
+
 ##### predict(weight)
+`weight` is the given weight lifted in kilograms
 
 http://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf
 
-#### ReynoldsLP(weight)
-The **Reynolds formula** for the Leg Press exercise.  Weight parameter is the 5 rep maximum (5-RM) in kg
+#### ReynoldsLP(reps=5)
+The **Reynolds formula** for the Leg Press exercise.  Weight parameter is the 5 rep maximum (5-RM) in kg.
+
+`reps` is the given number of repetitions in the weightlifting performance
 
 ##### predict(weight)
+`weight` is the given weight lifted in kilograms
 
 http://www.unm.edu/~rrobergs/478RMStrengthPrediction.pdf
 
-#### Wathan(reps, weight)
-The **Wathan equation** for predicted the 1 repetition maximum (1-RM).  The Wathen equation most closely estimates 1-RM for all upper body exercises, the leg press, and dorsiflexion exercises, and can be used to determine resistance training intensities for older adults.
+#### Wathan(reps)
+The **Wathan equation** for predicted the 1 repetition maximum (1-RM).  The Wathan equation most closely estimates 1-RM for all upper body exercises, the leg press, and dorsiflexion exercises, and can be used to determine resistance training intensities for older adults.
+
+`reps` is the given number of repetitions in the weightlifting performance
 
 ##### predict(weight)
+`weight` is the given weight lifted in kilograms
 
-##### weight(self, rm)
+##### weight(rm)
 Estimates the weight lifted for the number of reps based on the 1-RM argument.  Equation is the same as that of the `predict` method.
 
 LeSuer, Dale A.; McCormick, James H.; Mayhew, Jerry L.; Wasserstein, Ronald L.; Arnold, Michael D. (November 1997). "The Accuracy of Prediction Equations for Estimating 1-RM Performance in the Bench Press, Squat, and Deadlift". *Journal of Strength and Conditioning Research*. 11 (4): 211–213. doi:[10.1519/00124278-199711000-00001](https://dx.doi.org/10.1519%2F00124278-199711000-00001)
 
 
-
 ### DemographicRM(gender, dob, weight, height)
-A class for making demographic-specific 1-RM predictions. The `Gender` enum should be used for the `gender` argument in constructor.
+A class for making demographic-specific 1-RM predictions.
+
+`gender` is  either `Fit.Gender.Male` or `Fit.Gender.Female`
+`dob` is a `Date` instance
+`weight` is a `number` measured in `kilograms`
+`height` is a number measured in `meters`
 
 #### ymcaUpperBody(reps)
 The 1 repetition maximum (1-RM) equation for estimating upper body strength from the YMCA bench press test in young men and women (22- 36 years old)
+
+`reps` is the given number of repetitions in the weightlifting performance
 
 For men:
 Total Bar weight = 80lb (36.3kg)
@@ -245,12 +295,18 @@ Kim, Paul S., Jerry L. Mayhew, and D. Fred Peterson. "A Modified YMCA Bench Pres
 #### femaleMiddleAge(reps, weight)
 A submaximal endurance test for middle-aged women. The participant completes as many repetitions as possible using a weight equivalent to 45% of her mass. For use with women ages 40-50 years old.
 
+`reps` is the given number of repetitions in the weightlifting performance
+`weight` is the given weight lifted in kilograms
+
 Standard Error of Estimation = 4lb (1.85kg)
 
 Kuramoto, Anna K., and V. Gregory Payne. "Predicting Muscular Strength in Women: A Preliminary Study." *Research Quarterly for Exercise and Sport* 66.2 (1995): 168-72. NCBI. Web. 5 Nov. 2016. <[https://www.ncbi.nlm.nih.gov/pubmed/12173960](https://www.ncbi.nlm.nih.gov/pubmed/12173960)>.
 
 #### femaleOlder(reps, weight)
 A submaximal endurance test for older women. The participant completes as many repetitions as possible using a weight equivalent to 45% of her mass. For use with women ages 60-70 years old.
+
+`reps` is the given number of repetitions in the weightlifting performance
+`weight` is the given weight lifted in kilograms
 
 Standard Error of Estimation = 4.5lb (2.04kg)
 
